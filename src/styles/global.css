@@ -176,9 +176,11 @@ img, svg { max-width: 100%; }
 /* 누르는 영역 44px 이상 (글자 크기는 그대로) */
 .site-footer nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 46px; padding: 0 10px; }
 .site-footer .biz { font-style: normal; display: flex; flex-wrap: wrap; gap: 2px 6px; flex-basis: 100%; order: 3; }
-/* 항목 사이 쉼표 (2026-11-11 운영자 규칙: 가운데점을 쓰지 않는다). 쉼표 뒤 띄움은 gap 이 맡는다 */
-.site-footer .biz span:not(:last-child)::after { content: ","; }
-.site-footer .biz span { white-space: nowrap; }
+/* 사업자 정보 두 줄 (2026-11-29 운영자 요청): 번호와 대표, 상호와 대표번호. 주소와 이메일은 "사업자 정보" 링크(이용약관 #business)로 */
+.site-footer .biz { flex-direction: column; gap: 2px; }
+.site-footer .biz .ln { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0; }
+.site-footer .biz i { font-style: normal; color: var(--off); margin: 0 10px; }
+.site-footer .biz a { margin-left: 14px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* column list */
 .list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 40px 0 8px; border-bottom: 1px solid var(--hair); }
