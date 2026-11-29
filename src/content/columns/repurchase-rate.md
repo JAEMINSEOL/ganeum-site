@@ -11,7 +11,7 @@ draft: false
 
 <p>마케팅팀 보고서에는 <a class="term" href="#term-repurchase" data-tip="재구매율(repurchase rate): 정한 범위의 고객 가운데 정한 기간 안에 두 번 이상 구매한 고객의 비율. 범위, 기간, 단위가 정의에 들어가야 한다.">재구매율</a>이 64%라고 적혀 있고, 대표가 다른 회사 발표에서 들은 <a class="term" href="#term-repurchase" data-tip="재구매율(repurchase rate): 정한 범위의 고객 가운데 정한 기간 안에 두 번 이상 구매한 고객의 비율. 범위, 기간, 단위가 정의에 들어가야 한다.">재구매율</a>은 35%입니다. 우리가 두 배 가까이 잘하고 있다는 말이 나옵니다. 두 숫자가 같은 것을 센 것인지는 아무도 확인하지 않았습니다.</p>
 <p><strong><a class="term" href="#term-repurchase" data-tip="재구매율(repurchase rate): 정한 범위의 고객 가운데 정한 기간 안에 두 번 이상 구매한 고객의 비율. 범위, 기간, 단위가 정의에 들어가야 한다.">재구매율</a>을 셀 때 먼저 정해야 하는 것은 무엇일까요?</strong></p>
-<p>이 글은 공개된 소매 거래 데이터 하나를 놓고, 기간과 고객 범위와 구매 한 번의 단위와 환불 처리를 바꿔 가며 <a class="term" href="#term-repurchase" data-tip="재구매율(repurchase rate): 정한 범위의 고객 가운데 정한 기간 안에 두 번 이상 구매한 고객의 비율. 범위, 기간, 단위가 정의에 들어가야 한다.">재구매율</a>이 얼마나 달라지는지 셉니다. 그다음 덜 찬 <a class="term" href="#term-window" data-tip="관찰 창(observation window): 첫 구매 뒤 재구매를 세는 기간. 창이 다 차지 않은 고객은 아직 셀 수 없다.">관찰 창</a>이 만드는 착시를 보고, 비교할 수 있는 정의 문장을 어떻게 적는지 정리하겠습니다.</p>
+<p>공개된 소매 거래 데이터 하나를 놓고 기간과 고객 범위와 구매 한 번의 단위와 환불 처리를 바꿔 가며 <a class="term" href="#term-repurchase" data-tip="재구매율(repurchase rate): 정한 범위의 고객 가운데 정한 기간 안에 두 번 이상 구매한 고객의 비율. 범위, 기간, 단위가 정의에 들어가야 한다.">재구매율</a>이 얼마나 달라지는지 셉니다. 그다음 덜 찬 <a class="term" href="#term-window" data-tip="관찰 창(observation window): 첫 구매 뒤 재구매를 세는 기간. 창이 다 차지 않은 고객은 아직 셀 수 없다.">관찰 창</a>이 만드는 착시를 보고, 비교할 수 있는 정의 문장을 어떻게 적는지 정리합니다.</p>
 
 ## 기간을 정하지 않으면 숫자가 없습니다
 
