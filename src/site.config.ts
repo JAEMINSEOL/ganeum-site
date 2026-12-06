@@ -5,7 +5,7 @@
 // 비어 있으면 조회수 표시가 꺼진다. 켜는 값: API 주소 + '/v1/public/column-views'
 //   (예: 'https://ganeum-api-....run.app/v1/public/column-views'). API 쪽 config/column_views.yaml 도 켜야 한다.
 // 개발 중 화면 확인용: 환경변수 PUBLIC_VIEWS_DEMO=1 이면 가짜 숫자를 보여 준다(개발 서버 전용).
-export const COLUMN_VIEWS_URL = '';
+export const COLUMN_VIEWS_URL = 'https://ganeum-api-586607323563.asia-northeast3.run.app/v1/public/column-views';
 
 // 가늠 서비스 앱 주소 — 홈의 "로그인하여 분석하기 / Google로 회원가입" 버튼이 이 앱의 로그인(POST /auth/login)으로 이어진다.
 // 앱이 배포되기 전에는 비워 둔다(버튼 숨김). 배포 후: 'https://app.data-ganeum.com'
