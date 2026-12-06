@@ -1,27 +1,34 @@
 ---
-import { GOATCOUNTER_CODE } from '../site.config';
+// 칼럼 조회수 채우기 — 가늠 API 의 공개 경로(GA4 합계) 한 번만 불러 페이지의 모든 조회수 자리를 채운다.
+// COLUMN_VIEWS_URL 이 비어 있으면 아무것도 하지 않는다. 불러오지 못하거나 숫자가 없는 글은 계속 숨긴다.
+import { COLUMN_VIEWS_URL } from '../site.config';
 const demo = import.meta.env.DEV && import.meta.env.PUBLIC_VIEWS_DEMO === '1';
 ---
-{GOATCOUNTER_CODE && (
-  <script is:inline data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>
-)}
-{(GOATCOUNTER_CODE || demo) && (
-  <script is:inline define:vars={{ code: GOATCOUNTER_CODE, demo }}>
+{(COLUMN_VIEWS_URL || demo) && (
+  <script is:inline define:vars={{ url: COLUMN_VIEWS_URL, demo }}>
     (function () {
-      var els = document.querySelectorAll('.view-count[data-gc-path]');
-      function show(el, text) { el.textContent = '조회 ' + text; el.hidden = false; }
-      els.forEach(function (el, i) {
-        var path = el.getAttribute('data-gc-path');
-        if (demo) { show(el, (1234 * (i + 1)).toLocaleString('ko-KR')); return; }
-        fetch('https://' + code + '.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
-          .then(function (r) {
-            if (r.status === 404) return { count: '0' }; // 아직 집계된 조회가 없는 경로
-            if (!r.ok) throw new Error(String(r.status));
-            return r.json();
-          })
-          .then(function (d) { if (d && d.count != null) show(el, d.count); })
-          .catch(function () { /* 조용히 숨김 유지 */ });
-      });
+      var els = document.querySelectorAll('.view-count[data-view-path]');
+      if (!els.length) return;
+      function show(el, n) {
+        if (typeof n !== 'number' || !isFinite(n) || n < 0) return;
+        el.textContent = '조회 ' + Math.floor(n).toLocaleString('ko-KR');
+        el.hidden = false;
+      }
+      if (demo) {
+        els.forEach(function (el, i) { show(el, 1234 * (i + 1)); });
+        return;
+      }
+      fetch(url, { method: 'GET', credentials: 'omit', mode: 'cors' })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then(function (d) {
+          var views = d && d.views;
+          if (!views || typeof views !== 'object') return;
+          els.forEach(function (el) {
+            var path = el.getAttribute('data-view-path');
+            if (Object.prototype.hasOwnProperty.call(views, path)) show(el, views[path]);
+          });
+        })
+        .catch(function () { /* 조용히 숨김 유지 */ });
     })();
   </script>
 )}
