@@ -49,3 +49,11 @@ grep -c 'class="num"' dist/columns/srm-check/index.html   # 0보다 커야 한�
 grep -c 'data-label=' dist/privacy/index.html              # 0보다 커야 한다
 npm run preview  # 360px, 390px 폭, 밝은/어두운 화면에서 칼럼 표가 글자 단위로 쪼개지지 않는지, 표와 그림이 가로로 밀리는지 확인
 ```
+
+## 버튼 이름(cta_id) 검사 (2026-12-09)
+
+사이트 분석 시각화는 버튼별 클릭을 `cta_id` 로 나눈다. 목록(`src/lib/ganeum-vitals.js` 의 `GV_CONFIG.ctaIds`)에 없는 이름은 "other"로 합쳐지므로 빌드에서 막는다.
+
+- 실행: `npx astro build` — `integrations/cta-check.mjs` 가 빌드 시작 전에 src 의 `data-gv-cta="..."` 와 `ctaClick('...')` 글자 값을, 빌드 뒤에 만들어진 HTML 의 `data-gv-cta` 값을 목록과 맞춘다
+- 실패 조건: 목록에 없는 이름, 또는 `^[a-z][a-z0-9_]{0,39}$` 꼴이 아닌 이름. `astro dev` 에서는 경고만 한다
+- 검증: 아무 페이지에 `<a data-gv-cta="bogus_id">` 를 넣고 빌드하면 `cta-check: src 에 ctaIds 에 없거나 ...` 와 파일 이름을 내며 실패한다. 새 버튼을 달면 ctaIds 에 먼저 추가한다
