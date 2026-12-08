@@ -181,6 +181,7 @@ img, svg { max-width: 100%; }
 .site-footer .biz .ln { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0; }
 .site-footer .biz i { font-style: normal; color: var(--off); margin: 0 10px; }
 .site-footer .biz a { margin-left: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer .biz a.chat { margin-left: 0; }
 
 /* column list */
 .list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 40px 0 8px; border-bottom: 1px solid var(--hair); }
