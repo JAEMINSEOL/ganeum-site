@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getColumns, formatDate } from '../lib';
 import { APP_URL } from '../site.config';
+import { RADIAL_SAMPLE } from '../components/radial-sample';
 
 const columns = (await getColumns()).slice(0, 4);
 const devAppUrl = import.meta.env.DEV ? import.meta.env.PUBLIC_APP_URL : undefined;
@@ -87,6 +88,10 @@ const appUrl = (devAppUrl || APP_URL || '').replace(/\/$/, '');
           <div><div class="h">지금</div><div class="big">3<small>명</small></div><div class="sub">지난 30분</div></div>
           <div><div class="h">D1 재방문</div><div class="big">24<small>%</small></div><div class="sub">구간 19~29%</div></div>
           <div><div class="h">D7 재방문</div><div class="big">9<small>%</small></div><div class="sub"><span class="hold">판단 보류</span> 기간 부족</div></div>
+        </div>
+        <div class="row radial">
+          <div class="h">페이지별 흐름</div>
+          <Fragment set:html={RADIAL_SAMPLE} />
         </div>
         <div class="row">
           <div class="h">일별 방문</div>
@@ -204,6 +209,7 @@ p{text-wrap:pretty;margin:0}
 .sqlline b{color:var(--text);font-weight:600}
 
 /* 3-1. 사이트 분석: 대시보드 예시 (시안 2026-11-29) */
+.radial{--pv-bg:var(--bg);--pv-ink:var(--text);--pv-muted:var(--muted);--pv-line:var(--hair);--pv-accent:var(--accent);--pv-s1:var(--accent);--pv-s0:color-mix(in srgb,var(--accent) 10%,var(--bg))}
 .vit .verdict{font-weight:700;font-size:var(--fs-body);line-height:1.5}
 .vit .verdict::before{content:"결론";font-size:var(--fs-caption);font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:var(--r-card);padding:1px 6px;margin-right:8px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
