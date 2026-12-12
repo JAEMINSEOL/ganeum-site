@@ -93,14 +93,13 @@ const appUrl = (devAppUrl || APP_URL || '').replace(/\/$/, '');
           <div class="h">페이지별 흐름</div>
           <Fragment set:html={RADIAL_SAMPLE} />
         </div>
-        <div class="row">
-          <div class="h">일별 방문</div>
-          <div class="bars b14" aria-hidden="true">
-            <div class="bar" style="height:30%"></div><div class="bar" style="height:34%"></div><div class="bar" style="height:28%"></div><div class="bar" style="height:41%"></div>
-            <div class="bar" style="height:38%"></div><div class="bar" style="height:52%"></div><div class="bar" style="height:47%"></div><div class="bar" style="height:44%"></div>
-            <div class="bar" style="height:58%"></div><div class="bar" style="height:63%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:69%"></div>
-            <div class="bar" style="height:72%"></div><div class="bar hi" style="height:80%"></div>
-          </div>
+        <div class="row ret" data-ret>
+          <div class="h rh"><span>D1 리텐션 추이</span><span>첫 방문일별, 다음 날 다시 온 사람</span></div>
+          <div class="ret-now"><span class="v" data-ret-v>24<small>%</small></span><span class="dte" data-ret-d></span></div>
+          <svg aria-hidden="true" data-ret-svg>
+            <defs><linearGradient id="retFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+            <g data-ret-grid></g><path class="area" data-ret-area/><path class="line" data-ret-line/><circle class="halo" r="12" data-ret-halo/><circle class="dot" r="5" data-ret-dot/>
+          </svg>
           <div class="src"><span>유입 상위</span><b>threads.net 41%</b><b>직접 방문 27%</b><b>google 18%</b></div>
         </div>
       </div>
@@ -217,6 +216,18 @@ p{text-wrap:pretty;margin:0}
 .tiles .big small{font-size:var(--fs-small);font-weight:600;margin-left:2px}
 .tiles .sub{font-size:var(--fs-caption);color:var(--muted);margin-top:2px}
 .hold{color:var(--warn);font-weight:700}
+.ret{color:var(--accent)}
+.ret .rh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ret-now{display:flex;align-items:baseline;gap:10px;margin:2px 0 4px;font-variant-numeric:tabular-nums;color:var(--text)}
+.ret-now .v{font-size:var(--fs-h2);font-weight:700;letter-spacing:-.02em;min-width:3.2ch}
+.ret-now .dte{font-size:var(--fs-caption);color:var(--muted)}
+.ret svg{display:block;width:100%;height:auto}
+.ret .line{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ret .area{fill:url(#retFill)}
+.ret .dot{fill:var(--accent)}
+.ret .halo{fill:var(--accent);opacity:.25}
+.ret .grid{stroke:var(--hair);stroke-dasharray:2 4}
+.ret .ax{font-size:11px;fill:var(--muted)}
 .bars.b14{grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:90px}
 .src{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:var(--fs-caption);color:var(--muted);margin-top:10px}
 .src b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
@@ -264,6 +275,51 @@ p{text-wrap:pretty;margin:0}
 }
 </style>
 
+<script is:inline>
+// 사이트 분석 예시: D1 리텐션 선이 첫 방문일을 따라 하루씩 그려진다(숫자는 예시 값)
+(() => {
+  const root = document.querySelector('[data-ret]'); if (!root) return;
+  const V = [.18,.17,.19,.2,.18,.19,.21,.2,.19,.22,.21,.2,.22,.23,.21,.22,.24,.23,.22,.24,.25,.23,.24,.26,.25,.24,.25,.24];
+  const now = new Date(); const day = 864e5;
+  const rows = V.map((v, i) => ({ v, d: new Date(now.getTime() - (V.length + 1 - i) * day) }));
+  const md = d => `${d.getMonth() + 1}월 ${d.getDate()}일`, sh = d => `${d.getMonth() + 1}.${d.getDate()}`;
+  const svg = root.querySelector('[data-ret-svg]'), q = s => root.querySelector(s);
+  let geo;
+  const setup = () => {
+    const W = Math.max(260, Math.round(svg.getBoundingClientRect().width || 300)), H = W < 420 ? 160 : 200, L = 34, R = 10, T = 10, B = 24;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const ymax = .3, x = i => L + i * (W - L - R) / (rows.length - 1), y = v => T + (H - T - B) * (1 - v / ymax);
+    let g = '';
+    [0, .15, .3].forEach(v => g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`);
+    (W < 420 ? [0, 13, rows.length - 1] : [0, 9, 18, rows.length - 1]).forEach(i => g += `<text class="ax" x="${x(i)}" y="${H - 5}" text-anchor="${i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle'}">${sh(rows[i].d)}</text>`);
+    q('[data-ret-grid]').innerHTML = g;
+    geo = { x, y, H, B };
+  };
+  const frame = p => {
+    const { x, y, H, B } = geo, f = p * (rows.length - 1), i = Math.floor(f), t = f - i;
+    const pts = rows.slice(0, i + 1).map((r, j) => [x(j), y(r.v)]);
+    if (i < rows.length - 1) pts.push([x(i) + (x(i + 1) - x(i)) * t, y(rows[i].v + (rows[i + 1].v - rows[i].v) * t)]);
+    const line = pts.map((p2, j) => `${j ? 'L' : 'M'}${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`).join('');
+    q('[data-ret-line]').setAttribute('d', line);
+    q('[data-ret-area]').setAttribute('d', `${line}L${pts[pts.length - 1][0].toFixed(1)} ${H - B}L${pts[0][0].toFixed(1)} ${H - B}Z`);
+    const last = pts[pts.length - 1];
+    ['[data-ret-dot]', '[data-ret-halo]'].forEach(s => { q(s).setAttribute('cx', last[0]); q(s).setAttribute('cy', last[1]); });
+    const cur = rows[Math.min(rows.length - 1, Math.round(f))];
+    q('[data-ret-v]').innerHTML = `${Math.round(cur.v * 100)}<small>%</small>`;
+    q('[data-ret-d]').textContent = `${md(cur.d)} 첫 방문자`;
+  };
+  setup(); frame(1);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const DRAW = 4200, HOLD = 1800; let seen = false, t0 = 0;
+  new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (seen) t0 = performance.now(); }), { threshold: .3 }).observe(root);
+  new ResizeObserver(() => { setup(); frame(1); }).observe(root);
+  const tick = now => {
+    if (seen) { const p = Math.min(1, ((now - t0) % (DRAW + HOLD)) / DRAW); frame(1 - Math.pow(1 - p, 1.6)); }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+</script>
 <script is:inline>
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
