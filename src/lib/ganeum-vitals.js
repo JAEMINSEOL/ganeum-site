@@ -13,7 +13,7 @@ const GV_CONFIG = {
   contentKinds: ['basic'],
 
   // 4) [content] 기록할 주요 버튼 이름(cta_id) 목록. 영문 소문자, 숫자, 밑줄만. 20개 이하. 예: 'home_request', 'req_kakao_top'
-  ctaIds: ['nav_request', 'home_request', 'home_ai_start', 'col_cta_request', 'req_kakao_top', 'req_kakao_bottom', 'pricing_login', 'nav_vitals', 'home_vitals'],
+  ctaIds: ['nav_request', 'home_request', 'home_ai_start', 'col_cta_request', 'req_kakao_top', 'req_kakao_bottom', 'pricing_login', 'nav_vitals', 'home_vitals', 'sa_start_top', 'sa_start_bottom'],
 
   // 5) 사용자가 입력한 값이나 AI 결과가 화면에 보이는 페이지.
   //    여기 적은 경로(와 그 아래 경로)는 주소와 제목을 아래 고정값으로 바꿔서 보냅니다.
