@@ -2,6 +2,7 @@
 import 'wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css';
 import '../styles/global.css';
 import ViewCountScript from '../components/ViewCountScript.astro';
+import AppTransition from '../components/AppTransition.astro';
 import { SITE_TITLE } from '../site.config';
 
 interface Props {
@@ -94,5 +95,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       import { initVitals } from '../lib/ganeum-vitals';
       initVitals({ buildId: import.meta.env.PUBLIC_GV_BUILD_ID });
     </script>
+    <AppTransition />
   </body>
 </html>

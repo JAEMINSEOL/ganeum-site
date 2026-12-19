@@ -1,0 +1,66 @@
+---
+// 사이트 → 앱 전환 대기 (2026-12-19, 기획자 인계 §화면 전환)
+//  1) 앱으로 가는 버튼에 손이 가면(가리키기, 누르기 시작, 키보드 이동) 브라우저 세션당 한 번 앱의 /auth/wake 를 불러
+//     API 를 미리 깨운다. 검색 봇은 가리키거나 누르지 않으니 부르지 않는다
+//  2) 누르는 순간 "분석 화면을 여는 중" 덮개를 띄운다. 다음 화면이 올 때까지 브라우저는 이 페이지를 그대로 보여 준다
+//  뒤로 가기로 돌아오면(bfcache) 덮개를 내린다
+import { APP_URL } from '../site.config';
+const devAppUrl = import.meta.env.DEV ? import.meta.env.PUBLIC_APP_URL : undefined;
+const appUrl = (devAppUrl || APP_URL || '').replace(/\/$/, '');
+---
+{appUrl && (
+  <div class="app-wait" data-app-url={appUrl} hidden role="status" aria-live="polite">
+    <div class="box">
+      <span class="spin" aria-hidden="true"></span>
+      <p>분석 화면을 여는 중입니다</p>
+      <p class="sub">잠시만 기다려 주세요</p>
+    </div>
+  </div>
+)}
+<script>
+  const wait = document.querySelector<HTMLElement>('.app-wait');
+  const app = wait?.dataset.appUrl;
+  if (wait && app) {
+    const toApp = (el: Element | null): HTMLAnchorElement | HTMLFormElement | null => {
+      const t = el?.closest?.('a[href], form[action]') as HTMLAnchorElement | HTMLFormElement | null;
+      if (!t) return null;
+      const url = t instanceof HTMLFormElement ? t.action : t.href;
+      return url.startsWith(app + '/') || url === app ? t : null;
+    };
+    let woke = false;
+    const wake = () => {
+      if (woke) return;
+      woke = true;
+      try {
+        if (sessionStorage.getItem('gv_app_wake')) return;
+        sessionStorage.setItem('gv_app_wake', '1');
+      } catch { /* 저장소를 못 쓰면 이번 한 번만 */ }
+      fetch(app + '/auth/wake', { mode: 'no-cors', cache: 'no-store', keepalive: true, credentials: 'omit' }).catch(() => {});
+    };
+    for (const ev of ['pointerover', 'pointerdown', 'focusin']) {
+      document.addEventListener(ev, (e) => { if (toApp(e.target as Element)) wake(); }, { passive: true, capture: true });
+    }
+    const show = () => { wait.hidden = false; };
+    document.addEventListener('click', (e) => {
+      const me = e as MouseEvent;
+      if (me.defaultPrevented || me.button !== 0 || me.metaKey || me.ctrlKey || me.shiftKey || me.altKey) return;
+      const t = toApp(e.target as Element);
+      if (t instanceof HTMLAnchorElement && (!t.target || t.target === '_self')) show();
+    });
+    document.addEventListener('submit', (e) => {
+      const f = e.target as HTMLFormElement;
+      if (!e.defaultPrevented && toApp(f) && (!f.target || f.target === '_self')) show();
+    });
+    window.addEventListener('pageshow', () => { wait.hidden = true; });
+  }
+</script>
+<style>
+  .app-wait { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: color-mix(in srgb, var(--bg, #fff) 82%, transparent); backdrop-filter: blur(2px); }
+  .app-wait[hidden] { display: none; }
+  .box { text-align: center; padding: 28px 32px; border-radius: var(--r-btn); background: var(--surface, var(--bg, #fff)); border: 1px solid var(--rule); }
+  .box p { margin: 12px 0 0; font-weight: 600; font-size: var(--fs-lead); }
+  .box .sub { margin-top: 4px; font-weight: 400; font-size: var(--fs-small); color: var(--muted); }
+  .spin { display: inline-block; width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--rule); border-top-color: var(--accent); animation: sp .8s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.4s; } }
+</style>
