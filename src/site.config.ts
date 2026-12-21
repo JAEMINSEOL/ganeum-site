@@ -18,7 +18,9 @@ export const APP_URL = 'https://ganeum-web-586607323563.asia-northeast3.run.app'
 // 2026-11-11 운영자 규칙: 보이는 글자에 가운데점, 줄표를 쓰지 않는다(제목 구분은 " | ").
 // 검색 결과에는 앞쪽 약 30자만 보이므로 핵심어를 앞에 둔다.
 // 2026-11-14 운영자 결정: 브랜드명은 가늠 유지, 부제는 설명 자리에만. 2026-11-29: "데이터 닥터"를 "데이터 기반 진단"으로 바꿈.
-export const SITE_TITLE = '가늠 | 데이터 기반 진단, AI 데이터 분석과 분석 의뢰';
+// 2026-12-22 대문 개편(사이트 분석 중심, 기획자 지침 landing-signup-directive §3): 설명 자리를 사이트 분석으로 바꿈.
+export const SITE_TITLE = '가늠 | 내 사이트 분석, GA4 연결부터 해석까지';
+export const HOME_DESCRIPTION = 'AI가 만들어 줬는데, 잘되는지는 누가 알려 주나요? AI 코딩 도구에 파일 하나 넣으면 GA4 연결부터 해석까지 가늠이 해요. 올린 다음 날 다시 온 사람이 있었는지, 어디서 왔는지 매일 결론부터 알려 드려요. 첫 달 무료.';
 export const PAGE_TITLES = {
   request: '데이터 분석 의뢰, 상담과 견적 무료',
   columns: '데이터 분석 칼럼',
@@ -26,4 +28,20 @@ export const PAGE_TITLES = {
   pricing: '티켓 상품 안내',
   terms: '이용약관',
   privacy: '개인정보처리방침',
+  siteAnalysis: '사이트 분석, 다음 날 다시 온 사람을 알려 드려요',
 };
+
+// 사이트 분석 가격 문구 (2026-12-22, 법무 검토 중). 대문과 사이트 분석 페이지가 모두 여기서 읽는다.
+// 법무 검토 결과로 문구가 바뀌면 이 객체만 고친다. 보이는 글자에 가운데점, 줄표를 쓰지 않는다.
+//  - line: 가격 한 줄 (첫 달 무료 = 가입 티켓 5장(30일 만료)으로 기간권 1개월(3티켓)을 여는 것)
+//  - ctaNote: GA4 버튼 바로 아래 한 줄
+//  - freeShort: 대문 첫 화면 한 줄 끝에 붙는 짧은 말
+export const VITALS_PRICE = {
+  line: '첫 달 무료, 이후 월 990원, 자동 연장 없음',
+  ctaNote: '첫 달 무료, 연결은 무료',
+  freeShort: '첫 달 무료.',
+};
+
+// 판단 보류 기준 — 가늠 저장소 config/vitals.yaml 의 min_denominator(100), min_period_days(14)와 같아야 한다.
+// 앱 기준이 바뀌면 여기도 맞춘다.
+export const VITALS_HOLD = { minDenominator: 100, minPeriodDays: 14 };

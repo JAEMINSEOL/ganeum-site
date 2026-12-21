@@ -1,37 +1,141 @@
 ---
+// 대문 (2026-12-22 개편: 사이트 분석 중심. 기획자 지침 landing-signup-directive-2026-12-22 §1, §2, §3)
+// 순서: 첫 화면(결론 카드) → 고민 → 시작 3단계 → 매일 받는 화면 → 판단 보류 → 내 데이터 → 가격과 버튼 → AI 분석 → 분석 의뢰 → 칼럼
+// 가격 문구는 site.config.ts 의 VITALS_PRICE 한 곳에서만 고친다(법무 검토 중).
 import Base from '../layouts/Base.astro';
+import Ga4Buttons from '../components/Ga4Buttons.astro';
 import { getColumns, formatDate } from '../lib';
-import { APP_URL } from '../site.config';
+import { APP_URL, HOME_DESCRIPTION, VITALS_PRICE, VITALS_HOLD } from '../site.config';
 import { RADIAL_SAMPLE } from '../components/radial-sample';
 
 const columns = (await getColumns()).slice(0, 4);
 const devAppUrl = import.meta.env.DEV ? import.meta.env.PUBLIC_APP_URL : undefined;
 const appUrl = (devAppUrl || APP_URL || '').replace(/\/$/, '');
 ---
-<Base description="내 서비스가 잘 되고 있는지, 더 잘할 수 있는지 모르겠다면. 가늠이 데이터 기반 진단으로 문제를 해결하고, 다음 전략을 찾아 드립니다. 분석 의뢰는 1만 원부터, AI로 직접 분석해 볼 수도 있습니다.">
+<Base description={HOME_DESCRIPTION}>
 <div class="ruler" aria-hidden="true">
   <div class="scale"></div>
-  <span class="lab" style="top:0">0</span><span class="lab" style="top:25%">AI</span>
-  <span class="lab" style="top:50%">사이트</span><span class="lab" style="top:75%">의뢰</span><span class="lab" style="top:100%">칼럼</span>
+  <span class="lab" style="top:0">0</span><span class="lab" style="top:20%">사이트</span>
+  <span class="lab" style="top:65%">AI</span><span class="lab" style="top:80%">의뢰</span><span class="lab" style="top:100%">칼럼</span>
   <span class="dot"></span>
 </div>
 
   <section class="scene intro" id="intro" aria-labelledby="t1">
-    <div class="wrap">
+    <div class="wrap grid">
       <div class="intro-head fx">
-        <h1 id="t1"><b><span class="nw">잘 되고 있는지,</span> <span class="nw">더 잘할 수 있는지</span> <span class="nw">모르겠다면</span></b></h1>
-        <p class="lede">데이터 분석으로 문제를 해결하고, <span class="nw">다음 전략을</span> 찾아 드립니다.</p>
+        <h1 id="t1"><b><span class="nw">AI가 만들어 줬는데,</span> <span class="nw">잘되는지는</span> <span class="nw">누가 알려 주나요?</span></b></h1>
+        <p class="lede">올린 다음 날, <span class="nw">다시 온 사람이</span> <span class="nw">있었는지 알려 드려요.</span></p>
+        <p class="sublede">AI 코딩 도구에 파일 하나 넣으면 GA4 연결부터 해석까지 가늠이 해요. {VITALS_PRICE.freeShort}</p>
+        <div class="cta">
+          <Ga4Buttons haveId="home_ga4_have" noneId="home_ga4_none" />
+        </div>
       </div>
-      <div class="instrument fx" aria-label="레이더가 찾은 신호를 직교좌표와 분포로 옮기는 그림">
-        <figure class="panel radar-panel">
-          <div class="cv"><canvas id="radar" aria-hidden="true"></canvas></div>
-        </figure>
-        <figure class="panel">
-          <div class="cv short"><canvas id="scatter" aria-hidden="true"></canvas></div>
-        </figure>
-        <figure class="panel">
-          <div class="cv short"><canvas id="hist" aria-hidden="true"></canvas></div>
-        </figure>
+      <figure class="say fx" aria-label="매일 받는 결론 예시">
+        <div class="say-card">
+          <div class="say-h"><span class="tag">오늘의 결론</span><span class="when">아침 8시</span></div>
+          <p class="say-t">어제 SNS에서 들어온 42명 중 9명이 오늘 다시 왔어요.</p>
+          <p class="say-s"><span class="hold">판단 보류</span> 아직 판단하기엔 이르니 일주일 더 지켜보세요.</p>
+        </div>
+        <figcaption>예시 화면입니다. 숫자는 지어낸 것입니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="scene" id="worry" aria-labelledby="t6">
+    <div class="wrap">
+      <h2 id="t6" class="fx">이런 마음이라면</h2>
+      <ul class="worry fx">
+        <li>"SNS 반응은 좋았는데, 실제로 쓰는 사람이 있는지 모르겠다"</li>
+        <li>"GA4는 깔았는데 어디를 봐야 할지 모르겠다"</li>
+        <li>"다음에 뭘 고칠지, 계속할지 감으로 정하고 있다"</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="scene" id="start" aria-labelledby="t7">
+    <div class="wrap grid">
+      <div class="fx">
+        <h2 id="t7">시작은 세 단계</h2>
+        <p class="lede">사람이 할 일은 구글 약관 동의 두 번과 배포 허락뿐이에요.</p>
+      </div>
+      <ol class="steps fx">
+        <li>
+          <b>Google 계정으로 가입하고 설치 파일 받기</b>
+          <span>위의 버튼 중 내 상황에 맞는 쪽을 누르면 가입 뒤 바로 설치 파일을 받는 화면으로 갑니다. 결과는 이 계정에서 봅니다.</span>
+        </li>
+        <li>
+          <b>AI 코딩 도구에 넣고 "이대로 진행해 줘"</b>
+          <span>내 서비스 코드를 연 AI 코딩 도구에 파일을 넣습니다. 브라우저 연결이 있으면 구글 애널리틱스 설정까지 AI가 합니다. 구글 약관 동의 두 번과 배포 허락만 직접 하시면 됩니다.</span>
+        </li>
+        <li>
+          <b>가늠에서 결론 받기</b>
+          <span>연결 직후 실시간 방문이 보이고, 다음 날 아침부터 몇 명이 왔고, 다음 날 몇 명이 다시 왔고, 어디서 왔는지 결론부터 알려 드립니다.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="scene" id="vitals" aria-labelledby="t5">
+    <div class="wrap grid">
+      <div class="fx">
+        <h2 id="t5">매일 아침 받는 화면</h2>
+        <p class="lede">몇 명이 왔는지, 다음 날 다시 온 사람이 얼마인지, 어디서 왔는지. <br>숫자를 늘어놓지 않고 결론 한 줄부터 보여 드려요.</p>
+      </div>
+      <div class="desk vit fx" aria-label="사이트 분석 화면 예시">
+        <div class="row"><div class="verdict">최근 28일 방문 1,284명, 다음 날 다시 온 사람 24%</div></div>
+        <div class="row tiles">
+          <div><div class="h">지금</div><div class="big">3<small>명</small></div><div class="sub">지난 30분</div></div>
+          <div><div class="h">다음 날 다시 온 사람</div><div class="big">24<small>%</small></div><div class="sub">구간 19~29%</div></div>
+          <div><div class="h">7일 뒤 다시 온 사람</div><div class="big">9<small>%</small></div><div class="sub"><span class="hold">판단 보류</span> 기간 부족</div></div>
+        </div>
+        <div class="row radial">
+          <div class="h">페이지별 흐름</div>
+          <Fragment set:html={RADIAL_SAMPLE} />
+        </div>
+        <div class="row ret" data-ret>
+          <div class="h rh"><span>다음 날 다시 온 사람 추이</span><span>첫 방문일별</span></div>
+          <div class="ret-now"><span class="v" data-ret-v>24<small>%</small></span><span class="dte" data-ret-d></span></div>
+          <svg aria-hidden="true" data-ret-svg>
+            <defs><linearGradient id="retFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+            <g data-ret-grid></g><path class="area" data-ret-area/><path class="line" data-ret-line/><circle class="halo" r="12" data-ret-halo/><circle class="dot" r="5" data-ret-dot/>
+          </svg>
+          <div class="src"><span>어디서 왔는지</span><b>SNS 41%</b><b>직접 방문 27%</b><b>Google 검색 18%</b></div>
+        </div>
+        <p class="cap">예시 화면입니다. 숫자는 지어낸 것입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="hold" aria-labelledby="t8">
+    <div class="wrap grid">
+      <div class="fx">
+        <h2 id="t8">적은 숫자에 속지 않게</h2>
+      </div>
+      <p class="para fx">처음 온 사람이 {VITALS_HOLD.minDenominator}명이 안 되거나 기록이 {VITALS_HOLD.minPeriodDays}일이 안 되면, 억지로 숫자를 내지 않고 <b class="hold">판단 보류</b>와 그 이유를 알려 드려요. 사람이 적을 때 나온 비율은 우연에 크게 흔들려서, 하루 이틀 숫자로 계속할지 접을지 정하면 틀리기 쉽기 때문이에요. 기준을 넘으면 그때부터 결론을 드립니다.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="mydata" aria-labelledby="t9">
+    <div class="wrap grid">
+      <div class="fx">
+        <h2 id="t9">내 데이터는 내 계정에</h2>
+        <p class="lede">기록은 내 구글 애널리틱스에 쌓이고, 가늠은 읽기만 합니다.</p>
+      </div>
+      <div class="terms fx" aria-label="가늠이 읽는 범위">
+        <div class="term"><span class="k">권한</span><div><div class="v">보기 권한만</div><div class="s">가늠은 보기 전용 계정으로 읽습니다. 설정을 바꾸거나 기록을 지울 수 없습니다.</div></div></div>
+        <div class="term"><span class="k">범위</span><div><div class="v">합계만 읽어요</div><div class="s">방문자 수, 다시 온 비율, 어디서 왔는지 같은 합계만 읽습니다. 한 사람 한 사람의 기록은 가져오지 않습니다.</div></div></div>
+        <div class="term"><span class="k">해제</span><div><div class="v">언제든 연결 해제</div><div class="s">가늠 화면에서 연결 해제를 누르거나 구글 애널리틱스에서 가늠 계정을 지우면 바로 읽지 못합니다.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="price" aria-labelledby="t10">
+    <div class="wrap">
+      <div class="fx">
+        <h2 id="t10" class="price-line">{VITALS_PRICE.line}</h2>
+        <div class="cta">
+          <Ga4Buttons haveId="home_ga4_have_bottom" noneId="home_ga4_none_bottom" />
+        </div>
       </div>
     </div>
   </section>
@@ -39,6 +143,7 @@ const appUrl = (devAppUrl || APP_URL || '').replace(/\/$/, '');
   <section class="scene" id="ai" aria-labelledby="t3">
     <div class="wrap grid">
       <div class="fx">
+        <p class="bridge">결론을 보고 더 궁금해지면, 내 데이터로 직접 물어보세요.</p>
         <h2 id="t3">AI로 직접 분석하기</h2>
         <p class="lede">가늠이 직접 디자인한 AI 스킬셋으로, 업로드한 데이터를 읽고 분석합니다. <br>분석 질문마다 계산 과정과 가공된 데이터를 붙인 결과를 드립니다.</p>
         <div class="cta">
@@ -72,43 +177,10 @@ const appUrl = (devAppUrl || APP_URL || '').replace(/\/$/, '');
     </div>
   </section>
 
-  <section class="scene" id="vitals" aria-labelledby="t5">
-    <div class="wrap grid">
-      <div class="fx">
-        <h2 id="t5">내 사이트 분석하기</h2>
-        <p class="lede">스팀이나 앱으로 가기 전에, 웹에서 먼저 수요를 확인하세요. <br>설치 파일 하나로 방문, 재방문, 주요 행동을 기록하고 가늠이 매일 읽어 드립니다.</p>
-        <div class="cta">
-          <a class="btn accent" href="/site-analysis/" data-gv-cta="home_vitals">사이트 분석 알아보기<small>분석 연결 무료</small></a>
-          <p class="note">AI 코딩 도구에 설치 파일을 넣고 "이대로 진행해 줘"라고 하면 연결까지 끝납니다.</p>
-        </div>
-      </div>
-      <div class="desk vit fx" aria-label="사이트 분석 화면 예시">
-        <div class="row"><div class="verdict">최근 28일 방문 1,284명, 다음 날 다시 온 사람 24%</div></div>
-        <div class="row tiles">
-          <div><div class="h">지금</div><div class="big">3<small>명</small></div><div class="sub">지난 30분</div></div>
-          <div><div class="h">D1 재방문</div><div class="big">24<small>%</small></div><div class="sub">구간 19~29%</div></div>
-          <div><div class="h">D7 재방문</div><div class="big">9<small>%</small></div><div class="sub"><span class="hold">판단 보류</span> 기간 부족</div></div>
-        </div>
-        <div class="row radial">
-          <div class="h">페이지별 흐름</div>
-          <Fragment set:html={RADIAL_SAMPLE} />
-        </div>
-        <div class="row ret" data-ret>
-          <div class="h rh"><span>D1 리텐션 추이</span><span>첫 방문일별, 다음 날 다시 온 사람</span></div>
-          <div class="ret-now"><span class="v" data-ret-v>24<small>%</small></span><span class="dte" data-ret-d></span></div>
-          <svg aria-hidden="true" data-ret-svg>
-            <defs><linearGradient id="retFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
-            <g data-ret-grid></g><path class="area" data-ret-area/><path class="line" data-ret-line/><circle class="halo" r="12" data-ret-halo/><circle class="dot" r="5" data-ret-dot/>
-          </svg>
-          <div class="src"><span>유입 상위</span><b>threads.net 41%</b><b>직접 방문 27%</b><b>google 18%</b></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="scene" id="request" aria-labelledby="t2">
     <div class="wrap grid">
       <div class="fx">
+        <p class="bridge">AI로도 안 풀리면, 사람 분석가에게 맡기세요.</p>
         <h2 id="t2">가늠에게 분석 의뢰하기</h2>
         <p class="lede">데이터와 분석 질문을 알려 주시면, 분석 가능 여부, 비용, 일정을 먼저 안내해 드립니다. <br>분석 과정과 결과를 리포트로 드립니다.</p>
         <div class="cta">
@@ -128,7 +200,7 @@ const appUrl = (devAppUrl || APP_URL || '').replace(/\/$/, '');
     <div class="wrap grid">
       <div class="fx">
         <h2 id="t4">분석 칼럼</h2>
-        <p class="lede">리텐션, 퍼널, AB 테스트 등 분석 용어와 과정을 풀어 쓰는 칼럼입니다.</p>
+        <p class="lede">다시 오는 사람, 퍼널, AB 테스트 같은 분석 용어와 과정을 풀어 쓰는 칼럼입니다.</p>
         <div class="cta">
           <a class="btn ink" href="/columns/">분석 칼럼 읽기</a>
         </div>
@@ -168,20 +240,35 @@ p{text-wrap:pretty;margin:0}
 .cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
 .cta .note{font-size:var(--fs-small);color:var(--muted);max-width:24em}
 
-/* 1. 소개: 레이더 → 직교좌표 → 분포 */
+/* 1. 첫 화면: 제목과 버튼 + 결론 한 문장 카드 (2026-12-22) */
 .intro{align-items:flex-start}
-.intro h1{font-size:var(--fs-display);line-height:1.08;letter-spacing:-.035em;font-weight:400}
-.intro h1 .nw,.intro .lede .nw{white-space:nowrap}
+@media(min-width:900px){.intro .grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}}
+.intro h1{font-size:clamp(34px,5.6vw,64px);line-height:1.14;letter-spacing:-.035em;font-weight:400}
+@media(min-width:521px){.intro h1 .nw,.intro .lede .nw{white-space:nowrap}}
 .intro .lede{color:var(--text);font-size:var(--fs-h3)}
+.intro .sublede{font-size:var(--fs-lead);color:var(--muted);margin-top:10px;max-width:32em}
 .intro-head{max-width:760px}
-.instrument{display:grid;gap:10px;margin-top:32px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto;align-items:center}
-.radar-panel{grid-row:1 / span 2}
-@media(min-width:900px){.instrument{gap:14px;margin-top:40px}}
-.panel{margin:0;background:transparent;border:0;padding:0;display:flex;flex-direction:column;min-width:0}
-.cv{position:relative;width:100%;aspect-ratio:1/1;max-width:100%}
-.cv.short{aspect-ratio:16/9}
-.radar-panel .cv{flex:1}
-.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.say{margin:0;display:grid;gap:8px}
+.say-card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-card);padding:22px 22px 20px}
+.say-h{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-caption);color:var(--muted)}
+.say-h .tag{font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:var(--r-card);padding:1px 8px}
+.say-t{font-size:var(--fs-h3);font-weight:700;line-height:1.5;margin-top:14px;letter-spacing:-.01em}
+.say-s{font-size:var(--fs-body);color:var(--muted);margin-top:8px;line-height:1.6}
+.say-s .hold{margin-right:6px}
+.say figcaption,.cap{font-size:var(--fs-caption);color:var(--muted)}
+
+/* 고민 세 줄, 시작 3단계, 판단 보류, 가격 */
+.worry{list-style:none;padding:0;margin:28px 0 0;border-top:2px solid var(--rule)}
+.worry li{padding:18px 0;border-bottom:1px solid var(--hair);font-size:var(--fs-h3);line-height:1.5}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;border-top:2px solid var(--rule)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;padding:18px 0;border-bottom:1px solid var(--hair)}
+.steps li::before{content:counter(s);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:var(--fs-small)}
+.steps b{font-size:var(--fs-lead);line-height:1.5}
+.steps span{font-size:var(--fs-body);color:var(--muted);line-height:1.7}
+.para{font-size:var(--fs-lead);line-height:1.8}
+.para b.hold{font-weight:700}
+.price-line{text-wrap:balance}
+.bridge{font-size:var(--fs-lead);color:var(--muted);margin-bottom:14px}
 
 /* 2. 분석 의뢰: 조건 세 줄 */
 .terms{display:grid;gap:0;border-top:2px solid var(--rule)}
@@ -266,7 +353,7 @@ p{text-wrap:pretty;margin:0}
 @media (prefers-reduced-motion: no-preference){
   html.fx-on .fx{opacity:0;transform:translateY(56px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
   html.fx-on .fx.in{opacity:1;transform:none}
-  html.fx-on .scene .grid>.fx:nth-child(2),html.fx-on .instrument.fx{transition-delay:.18s}
+  html.fx-on .scene .grid>.fx:nth-child(2){transition-delay:.18s}
   html.fx-on .terms.fx .term,html.fx-on .stack.fx .sheet{opacity:0;transform:translateX(-24px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
   html.fx-on .terms.fx.in .term,html.fx-on .stack.fx.in .sheet{opacity:1;transform:none}
   html.fx-on .terms.fx.in .term:nth-child(2),html.fx-on .stack.fx.in .sheet:nth-child(2){transition-delay:.12s}
@@ -276,7 +363,7 @@ p{text-wrap:pretty;margin:0}
 </style>
 
 <script is:inline>
-// 사이트 분석 예시: D1 리텐션 선이 첫 방문일을 따라 하루씩 그려진다(숫자는 예시 값)
+// 사이트 분석 예시: 다음 날 다시 온 사람 선이 첫 방문일을 따라 하루씩 그려진다(숫자는 예시 값)
 (() => {
   const root = document.querySelector('[data-ret]'); if (!root) return;
   const V = [.18,.17,.19,.2,.18,.19,.21,.2,.19,.22,.21,.2,.22,.23,.21,.22,.24,.23,.22,.24,.25,.23,.24,.26,.25,.24,.25,.24];
@@ -329,152 +416,4 @@ p{text-wrap:pretty;margin:0}
   // 안전장치: 3초 안에 관찰이 안 되면(인쇄·미리보기 캡처 등) 모두 보이게 한다
   setTimeout(() => { if (!document.querySelector('.fx.in')) document.querySelectorAll('.fx').forEach(el => el.classList.add('in')); }, 3000);
 })();
-</script>
-
-<script is:inline>
-
-(() => {
-  const TAU = Math.PI * 2;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  let C = {};
-  const readTheme = () => { C = { ink: css('--text'), mute: css('--muted'), accent: css('--accent'), rule: css('--rule') }; };
-  readTheme();
-  const mq = matchMedia('(prefers-color-scheme: dark)');
-  if (mq.addEventListener) mq.addEventListener('change', () => { readTheme(); draw(); });
-  new MutationObserver(() => { readTheme(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-
-  // 시드 난수 + 정규분포(Box-Muller). 점 위치는 무작위, 분포의 기준 σ 는 고정
-  let seed = 20261101 >>> 0;
-  const rnd = () => { seed = (seed + 0x6d2b79f5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const SIGMA = 0.34;
-  const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(TAU * rnd());
-  const randomPoint = () => { for (;;) { const x = gauss() * SIGMA, y = gauss() * SIGMA; if (x * x + y * y < 0.9) return { x, y }; } };
-
-  const TARGETS = 7, RECENT = 30, BINS = 17, LO = -1.2, HI = 1.2;
-  const targets = Array.from({ length: TARGETS }, () => ({ ...randomPoint(), seen: -99, px: 0, py: 0 }));
-  const recent = [], bins = new Array(BINS).fill(0);
-  let n = 0, sum = 0, sum2 = 0;
-  const record = p => {
-    recent.push({ x: p.x, y: p.y }); if (recent.length > RECENT) recent.shift();
-    const u = (p.x + p.y) / Math.SQRT2; n++; sum += u; sum2 += u * u;
-    const i = Math.floor((u - LO) / (HI - LO) * BINS); if (i >= 0 && i < BINS) bins[i]++;
-    return u;
-  };
-  // 첫 화면부터 산점도와 분포가 보이도록 미리 쌓아 둔다
-  for (let i = 0; i < 160; i++) record(randomPoint());
-
-  const setup = id => { const c = document.getElementById(id); return { c, g: c.getContext('2d'), w: 0, h: 0 }; };
-  const R = setup('radar'), S = setup('scatter'), H = setup('hist');
-  const fit = v => { const r = v.c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); v.w = r.width; v.h = r.height; v.c.width = Math.max(1, Math.round(r.width * d)); v.c.height = Math.max(1, Math.round(r.height * d)); v.g.setTransform(d, 0, 0, d, 0, 0); };
-
-  let sweep = 0, time = 0, pings = [], lastU = null;
-
-  function drawRadar() {
-    const { g, w, h } = R; g.clearRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2, rad = Math.min(w, h) * 0.46;
-    const start = sweep - Math.PI / 2 - 1.5, endA = sweep - Math.PI / 2;
-    if (g.createConicGradient) {
-      const cg = g.createConicGradient(start, cx, cy);
-      cg.addColorStop(0, 'transparent'); cg.addColorStop(1.5 / TAU, C.accent);
-      g.save(); g.globalAlpha = 0.18; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, rad, start, endA); g.closePath(); g.fillStyle = cg; g.fill(); g.restore();
-    }
-    g.lineWidth = 1;
-    // 바깥 원과 눈금은 구획선 색(--rule), 안쪽 동심원과 방사선은 글자색(--text)
-    for (let k = 1; k <= 5; k++) { g.strokeStyle = k === 5 ? C.rule : C.ink; g.globalAlpha = k === 5 ? 0.9 : 0.16; g.beginPath(); g.arc(cx, cy, rad * k / 5, 0, TAU); g.stroke(); }
-    g.strokeStyle = C.ink; g.globalAlpha = 0.1;
-    for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.sin(a) * rad, cy - Math.cos(a) * rad); g.stroke(); }
-    g.strokeStyle = C.rule;
-    for (let k = 0; k < 72; k++) {
-      const a = k / 72 * TAU, L = k % 6 === 0 ? 9 : 4; g.globalAlpha = k % 6 === 0 ? 0.7 : 0.3;
-      g.beginPath(); g.moveTo(cx + Math.sin(a) * rad, cy - Math.cos(a) * rad); g.lineTo(cx + Math.sin(a) * (rad + L), cy - Math.cos(a) * (rad + L)); g.stroke();
-    }
-    g.globalAlpha = 1; g.strokeStyle = C.accent; g.lineWidth = 2;
-    g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.sin(sweep) * rad, cy - Math.cos(sweep) * rad); g.stroke();
-    targets.forEach(t => {
-      const age = time - t.seen; if (age > 5) return;
-      g.globalAlpha = Math.max(0, 1 - age / 5); g.fillStyle = C.accent;
-      g.beginPath(); g.arc(cx + t.px * rad, cy - t.py * rad, 4, 0, TAU); g.fill();
-    });
-    pings = pings.filter(p => time - p.t < 1.2);
-    pings.forEach(p => {
-      const k = (time - p.t) / 1.2; g.globalAlpha = (1 - k) * 0.8; g.strokeStyle = C.accent; g.lineWidth = 1.5;
-      g.beginPath(); g.arc(cx + p.x * rad, cy - p.y * rad, 4 + 22 * (1 - Math.pow(1 - k, 3)), 0, TAU); g.stroke();
-    });
-    g.globalAlpha = 1; g.fillStyle = C.ink; g.beginPath(); g.arc(cx, cy, 3.5, 0, TAU); g.fill();
-  }
-
-  function drawScatter() {
-    const { g, w, h } = S; g.clearRect(0, 0, w, h);
-    const side = Math.min(w - 12, h - 12), ox = (w - side) / 2, oy = (h - side) / 2;
-    const X = v => ox + (v + 1) / 2 * side, Y = v => oy + (1 - (v + 1) / 2) * side;
-    g.strokeStyle = C.ink; g.lineWidth = 1;
-    g.globalAlpha = 0.14;
-    for (let k = -1; k <= 1.001; k += 0.5) {
-      g.beginPath(); g.moveTo(X(k), Y(-1)); g.lineTo(X(k), Y(1)); g.stroke();
-      g.beginPath(); g.moveTo(X(-1), Y(k)); g.lineTo(X(1), Y(k)); g.stroke();
-    }
-    g.globalAlpha = 0.7; g.beginPath(); g.moveTo(X(-1), Y(0)); g.lineTo(X(1), Y(0)); g.moveTo(X(0), Y(-1)); g.lineTo(X(0), Y(1)); g.stroke();
-    recent.forEach((p, i) => {
-      const lastOne = i === recent.length - 1;
-      g.globalAlpha = lastOne ? 1 : 0.25 + 0.6 * (i / recent.length);
-      g.fillStyle = lastOne ? C.accent : C.ink;
-      g.beginPath(); g.arc(X(p.x), Y(p.y), lastOne ? 5 : 3, 0, TAU); g.fill();
-    });
-    g.globalAlpha = 1;
-  }
-
-  function drawHist() {
-    const { g, w, h } = H; g.clearRect(0, 0, w, h);
-    const padX = 6, padB = 4, top = 6, span = w - padX * 2, bw = span / BINS;
-    const max = Math.max(...bins, 1), scale = (h - padB - top) / (max * 1.1);
-    const hiBin = lastU == null ? -1 : Math.floor((lastU - LO) / (HI - LO) * BINS);
-    bins.forEach((c, i) => {
-      g.globalAlpha = i === hiBin ? 1 : 0.8; g.fillStyle = i === hiBin ? C.accent : C.ink;
-      const bh = c * scale; g.fillRect(padX + i * bw + 1, h - padB - bh, Math.max(1, bw - 2), bh);
-    });
-    // 기대 분포 N(0, σ²) — 점을 뽑을 때 쓴 σ. 쌓일수록 막대가 이 곡선에 가까워진다
-    g.globalAlpha = 0.95; g.strokeStyle = C.accent; g.lineWidth = 1.5; g.beginPath();
-    for (let k = 0; k <= 80; k++) {
-      const u = LO + (HI - LO) * k / 80;
-      const dens = Math.exp(-u * u / (2 * SIGMA * SIGMA)) / (SIGMA * Math.sqrt(TAU));
-      const y = h - padB - dens * n * ((HI - LO) / BINS) * scale, x = padX + (u - LO) / (HI - LO) * span;
-      if (k) g.lineTo(x, y); else g.moveTo(x, y);
-    }
-    g.stroke();
-    g.globalAlpha = 0.8; g.strokeStyle = C.ink; g.lineWidth = 1; g.beginPath(); g.moveTo(padX, h - padB + 0.5); g.lineTo(w - padX, h - padB + 0.5); g.stroke();
-    g.globalAlpha = 1;
-  }
-
-  function step(dt) {
-    const prev = sweep; sweep = (sweep + dt * TAU / 4.5) % TAU; time += dt;
-    targets.forEach(t => {
-      const b = (Math.atan2(t.x, t.y) + TAU) % TAU;
-      const passed = prev <= sweep ? (b > prev && b <= sweep) : (b > prev || b <= sweep);
-      if (!passed) return;
-      t.px = t.x; t.py = t.y; t.seen = time; pings.push({ x: t.x, y: t.y, t: time });
-      lastU = record(t);
-      Object.assign(t, randomPoint());   // 찾은 신호는 새 무작위 위치에서 다시 나타난다
-    });
-  }
-
-  function draw() { if (!R.w) return; drawRadar(); drawScatter(); drawHist(); }
-
-  const ro = new ResizeObserver(() => { [R, S, H].forEach(fit); draw(); });
-  [R, S, H].forEach(v => ro.observe(v.c));
-
-  let raf = 0, last = 0, visible = true;
-  const frame = now => {
-    raf = 0;
-    if (!visible || document.hidden) { last = 0; return; }
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
-    step(dt); draw(); raf = requestAnimationFrame(frame);
-  };
-  const wake = () => { if (!raf && !reduce) raf = requestAnimationFrame(frame); };
-  new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); if (visible) wake(); }).observe(document.querySelector('.instrument'));
-  document.addEventListener('visibilitychange', () => { last = 0; wake(); });
-  [R, S, H].forEach(fit); draw(); wake();
-})();
-
-
 </script>

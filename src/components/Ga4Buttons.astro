@@ -1,0 +1,35 @@
+---
+// 사이트 분석 시작 버튼 두 개 (2026-12-22 기획자 지침 landing-signup-directive §3, §10)
+// "GA4가 있어요" / "GA4가 없어요" — 둘 다 앱 로그인(POST /auth/login)으로, next 로 설치 화면과 갈래를 넘긴다.
+// 앱은 next=/vitals/new?ga4=have|none 을 보고 설치 프롬프트와 안내서를 고른다.
+// cta id 는 놓인 자리마다 다르게 넘기고, src/lib/ganeum-vitals.js 의 ctaIds 에 있어야 한다.
+import { APP_URL, VITALS_PRICE } from '../site.config';
+interface Props { haveId: string; noneId: string; note?: boolean }
+const { haveId, noneId, note = true } = Astro.props;
+const devAppUrl = import.meta.env.DEV ? import.meta.env.PUBLIC_APP_URL : undefined;
+const appUrl = (devAppUrl || APP_URL || '').replace(/\/$/, '');
+const items = [
+  { ga4: 'have', id: haveId, label: 'GA4가 있어요', cls: 'btn accent' },
+  { ga4: 'none', id: noneId, label: 'GA4가 없어요', cls: 'btn ink' },
+];
+---
+<div class="ga4-cta">
+  <div class="ga4-btns">
+    {items.map((b) => appUrl ? (
+      <form method="post" action={`${appUrl}/auth/login`} class="ga4-form">
+        <input type="hidden" name="next" value={`/vitals/new?ga4=${b.ga4}`} />
+        <button type="submit" class={b.cls} data-gv-cta={b.id}>{b.label}<small>Google로 시작</small></button>
+      </form>
+    ) : (
+      <a class={b.cls} href="/site-analysis/" data-gv-cta={b.id}>{b.label}<small>Google로 시작</small></a>
+    ))}
+  </div>
+  {/* GA4가 있는 사람용 보조 문구 "이미 쌓인 기록으로 바로 결론을 받아요"는 가늠이 연결 직후 과거 기록을 읽는지 확인한 뒤에 넣는다(지침 §3). 지금은 화면에 넣지 않는다. */}
+  {note && <p class="ga4-note">{VITALS_PRICE.ctaNote}</p>}
+</div>
+<style>
+  .ga4-cta { display: flex; flex-direction: column; gap: 12px; }
+  .ga4-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ga4-form { margin: 0; display: contents; }
+  .ga4-note { font-size: var(--fs-small); color: var(--muted); margin: 0; }
+</style>
