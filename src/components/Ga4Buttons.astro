@@ -25,11 +25,19 @@ const items = [
     ))}
   </div>
   {/* GA4가 있는 사람용 보조 문구 "이미 쌓인 기록으로 바로 결론을 받아요"는 가늠이 연결 직후 과거 기록을 읽는지 확인한 뒤에 넣는다(지침 §3). 지금은 화면에 넣지 않는다. */}
-  {note && <p class="ga4-note">{VITALS_PRICE.ctaNote}</p>}
+  {/* 조건 줄: 법무 2.4장. "첫 달 무료"와 같은 화면 바로 아래, 읽을 수 있는 크기로. 접기나 각주로 숨기지 않는다 */}
+  {note && (
+    <div class="ga4-terms">
+      <p class="ga4-note">{VITALS_PRICE.ctaNote}</p>
+      <p class="ga4-detail">{VITALS_PRICE.ctaDetail}</p>
+    </div>
+  )}
 </div>
 <style>
   .ga4-cta { display: flex; flex-direction: column; gap: 12px; }
   .ga4-btns { display: flex; flex-wrap: wrap; gap: 12px; }
   .ga4-form { margin: 0; display: contents; }
-  .ga4-note { font-size: var(--fs-small); color: var(--muted); margin: 0; }
+  .ga4-terms { display: grid; gap: 4px; max-width: 36em; }
+  .ga4-note { font-size: var(--fs-body); font-weight: 600; color: var(--text); margin: 0; line-height: 1.6; }
+  .ga4-detail { font-size: var(--fs-small); color: var(--text); margin: 0; line-height: 1.7; }
 </style>

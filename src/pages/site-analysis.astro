@@ -4,13 +4,13 @@
 // 시작 버튼은 대문과 같은 "GA4가 있어요 / 없어요" 두 개(앱 로그인, next=/vitals/new?ga4=have|none), cta id 만 다르다.
 import Base from '../layouts/Base.astro';
 import Ga4Buttons from '../components/Ga4Buttons.astro';
-import { PAGE_TITLES } from '../site.config';
+import { PAGE_TITLES, VITALS_PRICE } from '../site.config';
 
 ---
-<Base title={PAGE_TITLES.siteAnalysis} description="AI가 만들어 줬는데, 잘되는지는 누가 알려 주나요? AI 코딩 도구에 파일 하나 넣으면 GA4 연결부터 해석까지 가늠이 해요. 올린 다음 날 다시 온 사람이 있었는지, 어디서 왔는지 매일 결론부터 알려 드려요.">
+<Base title={PAGE_TITLES.siteAnalysis} description={`AI가 만들어 줬는데, 잘되는지는 누가 알려 주나요? AI 코딩 도구에 파일 하나 넣으면 GA4 연결부터 해석까지 가늠이 해요. 다음 날 다시 온 사람이 있었는지, 어디서 왔는지 매일 정리해 드려요. ${VITALS_PRICE.short}.`}>
   <article class="sa">
     <h1>AI가 만들어 줬는데, 잘되는지는 누가 알려 주나요?</h1>
-    <p class="lead">올린 다음 날, 다시 온 사람이 있었는지 알려 드려요. AI 코딩 도구에 파일 하나 넣으면 GA4 연결부터 해석까지 가늠이 해요.</p>
+    <p class="lead">올린 뒤 다음 날 다시 온 사람이 있었는지 알려 드려요. AI 코딩 도구에 파일 하나 넣으면 GA4 연결부터 해석까지 가늠이 해요.</p>
 
     <div class="hero-cta">
       <Ga4Buttons haveId="sa_ga4_have_top" noneId="sa_ga4_none_top" />
@@ -109,7 +109,7 @@ import { PAGE_TITLES } from '../site.config';
     </dl>
 
     <h2>비용</h2>
-    <p class="price">설치 파일과 연결, 소유 확인은 무료입니다. 분석 화면은 사이트마다 기간권으로 엽니다. <br>1개월 3티켓, 3개월 5티켓이며 자동으로 연장되지 않습니다. 티켓 가격은 <a href="/pricing/">가격 안내</a>에 있습니다.</p>
+    <p class="price">설치 파일과 연결, 소유 확인은 무료입니다. 분석 화면은 사이트마다 기간권으로 엽니다. <br>{VITALS_PRICE.line} 티켓 가격은 <a href="/pricing/">가격 안내</a>에 있습니다.</p>
 
     <h2>FAQ</h2>
     <details>

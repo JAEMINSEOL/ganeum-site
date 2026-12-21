@@ -33,6 +33,8 @@ const SMS_DISPLAY = '070-4519-8630';
           <button type="button" class="btn accent" data-send="sms" data-gv-cta="req_form_sms">문자로 보내기</button>
           <button type="button" class="btn" data-send="kakao" data-gv-cta="req_form_kakao">오픈채팅으로 보내기</button>
         </div>
+        {/* 법무 확정 고지 (2026-12-22). 문구를 바꾸지 말 것 */}
+        <p class="rq-notice">질문 요약을 오픈채팅이나 문자에 붙여 넣어 보내 주시면 가늠의 분석가(사람)가 직접 읽어요. 보낸 내용은 카카오나 통신사에도 남으니, 다른 사람의 이름이나 연락처는 빼고 보내 주세요.</p>
         <p class="rq-done" role="status" hidden></p>
         <textarea class="rq-copy" readonly rows="6" hidden aria-label="보낼 내용"></textarea>
       </form>
@@ -164,6 +166,7 @@ const SMS_DISPLAY = '070-4519-8630';
 </script>
 
 <style>
+  .rq-notice { font-size: var(--fs-small); color: var(--text); line-height: 1.7; margin: 10px 0 0; }
   .req { max-width: 720px; margin: 0 auto; padding: 64px 16px 0; font-size: var(--fs-lead); line-height: 1.8; word-break: keep-all; }
   h1 { font-weight: 700; font-size: var(--fs-h1); margin: 4px 0 16px; letter-spacing: -0.025em; line-height: 1.18; }
   .lead { font-size: var(--fs-h3); margin: 0 0 32px; }
