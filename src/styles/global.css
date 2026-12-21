@@ -164,9 +164,10 @@ img, svg { max-width: 100%; }
 .nav { display: flex; align-items: center; gap: 12px; font-size: var(--fs-body); }
 /* 누르는 영역 44px 이상: 링크마다 양옆 8px 여백을 두고 그만큼 간격과 바깥 여백을 줄여 글자 자리는 그대로 둔다 */
 .nav { margin-right: -8px; }
-.nav a { text-decoration: none; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 46px; padding: 0 8px; }
+.nav a { text-decoration: none; color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 46px; padding: 0 8px; }
 .nav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 480px) { .nav { gap: 0; } }
+@media (max-width: 480px) { .nav { gap: 0; } .nav a { padding: 0 6px; } }
+@media (max-width: 380px) { .nav { font-size: 15px; } .nav a { padding: 0 4px; min-width: 44px; } }
 
 /* footer */
 .site-footer { border-top: 1px solid var(--rule); margin-top: 96px; }
